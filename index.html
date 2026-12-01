@@ -1,225 +1,363 @@
 <!DOCTYPE html>
-<html lang="pl" class="dark scroll-smooth">
+<html lang="pl">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Serwis motocykli i warsztat samochodowy Gdynia Wiczlino – OkroyGarage</title>
-<meta name="description" content="OkroyGarage / OkroyTeam – serwis motocykli, skuterów i motorowerów oraz warsztat samochodowy w Gdyni Wiczlinie. Diagnostyka, mechanika, klimatyzacja. Tel. 574 070 218.">
-<link rel="icon" href="logo.png">
+<title>OkroyTeam – warsztat samochodowy i serwis motocyklowy, Gdynia Wiczlino</title>
+<meta name="description" content="OkroyTeam w Gdyni Wiczlinie: naprawy samochodów, remonty silników motocyklowych, diagnostyka, hamulce, zawieszenie, klimatyzacja. Ocena 4.9/5 w Google. Zadzwoń: 574 070 218.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<script>
-/* Motyw: domyślnie ciemny, zapamiętany w localStorage */
-(function(){var t='dark';try{t=localStorage.getItem('theme')||'dark'}catch(e){}
-document.documentElement.classList.toggle('dark',t==='dark');})();
-</script>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{head:['"Plus Jakarta Sans"','sans-serif'],body:['Inter','sans-serif']}}}}
-</script>
-<script src="https://unpkg.com/lucide@latest"></script>
-<style type="text/tailwindcss">
-@layer components{
-  .card{@apply bg-white border border-slate-200 shadow-sm rounded-2xl dark:bg-[#14181F] dark:border-white/5 dark:shadow-none}
-  .mut{@apply text-slate-600 dark:text-slate-400}
-  .ac{@apply text-orange-600 dark:text-orange-500}
-  .btn{@apply bg-orange-600 hover:bg-orange-700 text-white font-semibold rounded-lg transition dark:bg-orange-500 dark:hover:bg-orange-600}
-  .btn-ghost{@apply border border-slate-300 hover:bg-slate-100 font-semibold rounded-lg transition dark:border-white/15 dark:hover:bg-white/5}
-  .chip{@apply bg-orange-600/10 text-orange-600 dark:bg-orange-500/15 dark:text-orange-500}
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ECEBE7; --card:#F7F6F3; --ink:#1B1A18; --muted:#5F5C56; --line:#D3D0C9;
+  --dark:#171614; --dark2:#23211E; --orange:#F26A1B; --orange-d:#C94F0B; --white:#fff;
+  --head:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --body:Barlow,"Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#171614; --card:#201E1B; --ink:#F1EFEA; --muted:#A8A49C; --line:#34312C; --dark:#0F0E0D; --dark2:#1B1917}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6;font-size:17px}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{width:min(1160px,92%);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.02;letter-spacing:.2px}
+h2{font-size:clamp(34px,5vw,54px);margin-bottom:14px}
+h3{font-size:26px}
+.lead{color:var(--muted);max-width:60ch;font-size:18px}
+section{padding:88px 0}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--dark);color:#fff;border-bottom:3px solid var(--orange)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--head);font-size:26px;font-weight:700}
+.brand img{height:44px;width:auto}
+nav{display:flex;gap:26px}
+nav a{text-decoration:none;font-weight:500;font-size:15px;color:#d9d6cf}
+nav a:hover{color:var(--orange)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:6px;font-weight:600;text-decoration:none;font-size:16px;border:2px solid transparent;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.btn-primary{background:var(--orange);color:#fff}
+.btn-primary:hover{background:var(--orange-d)}
+.btn-ghost{border-color:currentColor}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn svg{width:18px;height:18px;flex:none}
+header .btn{padding:10px 18px}
+
+/* hero */
+.hero{background:var(--dark);color:#fff;padding:72px 0 80px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(46px,7.2vw,92px);text-transform:none}
+.hero p{color:#cfccc5;font-size:19px;margin:22px 0 32px;max-width:48ch}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.badges{display:flex;flex-wrap:wrap;gap:22px;margin-top:36px;padding-top:26px;border-top:1px solid #3a3733;color:#cfccc5;font-size:15px}
+.badges b{display:block;color:#fff;font-family:var(--head);font-size:30px;line-height:1}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#cfccc5;margin-bottom:22px}
+.dot{width:10px;height:10px;border-radius:50%;background:#777}
+.status.open .dot{background:#4cc36b}
+.collage{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:230px 230px;gap:12px}
+.collage figure:first-child{grid-row:span 2}
+
+/* photo with graceful fallback */
+figure.ph{position:relative;overflow:hidden;border-radius:8px;background:var(--dark2) repeating-linear-gradient(135deg,transparent 0 14px,rgba(242,106,27,.08) 14px 16px);min-height:150px}
+figure.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* services */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.split.rev .gal{order:2}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gal figure{aspect-ratio:4/3}
+.gal figure.wide{grid-column:span 2;aspect-ratio:16/8}
+.svc-list{list-style:none;margin-top:26px;border-top:1px solid var(--line)}
+.svc-list li{padding:16px 0 16px 34px;border-bottom:1px solid var(--line);position:relative}
+.svc-list li::before{content:"";position:absolute;left:4px;top:25px;width:14px;height:14px;border-radius:3px;background:var(--orange)}
+.svc-list b{display:block;font-weight:600}
+.svc-list span{color:var(--muted);font-size:15.5px}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.tag{display:inline-block;font-family:var(--head);font-size:20px;font-weight:600;color:var(--orange-d);margin-bottom:10px}
+@media (prefers-color-scheme:dark){.tag{color:var(--orange)}}
+
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--orange);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:12px;max-width:60ch}
+
+/* reviews */
+.score{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:6px 0 36px}
+.score .num{font-family:var(--head);font-size:84px;font-weight:700;line-height:.9}
+.stars{color:var(--orange);font-size:26px;letter-spacing:3px}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.rev{display:flex;flex-direction:column;gap:12px;padding:22px;background:var(--card);border:1px solid var(--line);border-radius:8px;text-decoration:none;transition:border-color .15s}
+.rev:hover{border-color:var(--orange)}
+.rev .stars{font-size:20px}
+.rev span:last-child{font-weight:600;font-size:15px;color:var(--orange-d)}
+@media (prefers-color-scheme:dark){.rev span:last-child{color:var(--orange)}}
+
+/* contact */
+.contact{background:var(--dark);color:#fff}
+.contact .lead{color:#cfccc5}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:36px}
+.rows{list-style:none;border-top:1px solid #3a3733}
+.rows li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #3a3733}
+.rows span{color:#a8a49c}
+.rows a{text-decoration:none;font-weight:600}
+.rows a:hover{color:var(--orange)}
+.hours{margin:26px 0}
+.hours h3{margin-bottom:10px}
+.note{color:#a8a49c;font-size:15px;margin-top:10px}
+.mapcard{position:relative;border-radius:8px;overflow:hidden;background:#201e1b;border:1px solid #3a3733;min-height:380px;display:flex;flex-direction:column}
+.mapcard svg{width:100%;height:100%;flex:1;display:block}
+.mapcard .info{padding:20px 22px;background:#1b1917;border-top:1px solid #3a3733;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.mapcard .info p{font-size:15px;color:#cfccc5;line-height:1.4}
+.mapcard .info b{display:block;color:#fff;font-size:16px}
+.soc{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+footer{background:#0d0c0b;color:#8f8b83;padding:28px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  nav{display:none}
+  .hero .wrap,.split,.faq,.cgrid{grid-template-columns:1fr;gap:36px}
+  .split.rev .gal{order:0}
+  section{padding:64px 0}
+  .collage{grid-template-rows:180px 180px}
+  .brand span{font-size:22px}
+}
+@media (max-width:480px){
+  header .btn span{display:none}
+  .collage{grid-template-columns:1fr 1fr}
+  .hero{padding:48px 0 56px}
 }
 </style>
-<style>
-body{font-family:Inter,sans-serif}
-h1,h2,h3,.font-head{font-family:'Plus Jakarta Sans',sans-serif}
-:focus-visible{outline:2px solid #F97316;outline-offset:2px}
-section[id]{scroll-margin-top:84px}
-body,header,.card{transition:background-color .25s,color .25s,border-color .25s}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*{transition:none!important}}
-</style>
 </head>
-<body class="antialiased pb-16 md:pb-0 bg-[#F8FAFC] text-[#0F172A] dark:bg-[#0B0D10] dark:text-[#F8FAFC]">
+<body>
 
-<!-- NAVBAR -->
-<header class="sticky top-0 z-50 backdrop-blur bg-[#F8FAFC]/90 dark:bg-[#0B0D10]/90 border-b border-slate-200 dark:border-white/5">
-  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-    <a href="#" class="flex items-center gap-3 shrink-0">
-      <img src="logo.png" alt="OkroyGarage Logo" class="h-10 w-auto object-contain">
-      <span class="font-head font-bold text-lg">OkroyGarage</span>
-      <span class="hidden lg:inline text-xs mut border border-slate-300 dark:border-white/10 rounded-full px-2.5 py-1">Gdynia Wiczlino</span>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#start" aria-label="OkroyTeam – strona główna">
+      <img src="logo.png" alt="" onerror="this.remove()">
+      <span>OkroyTeam</span>
     </a>
-    <nav class="hidden md:flex items-center gap-7 text-sm font-medium mut">
-      <a href="#uslugi" class="hover:text-orange-600 dark:hover:text-white transition">Usługi</a>
-      <a href="#warsztat" class="hover:text-orange-600 dark:hover:text-white transition">Samochody</a>
-      <a href="#opinie" class="hover:text-orange-600 dark:hover:text-white transition">Opinie</a>
-      <a href="#kontakt" class="hover:text-orange-600 dark:hover:text-white transition">Kontakt</a>
+    <nav aria-label="Menu główne">
+      <a href="#motocykle">Serwis motocyklowy</a>
+      <a href="#samochody">Warsztat samochodowy</a>
+      <a href="#faq">Informacje</a>
+      <a href="#opinie">Opinie</a>
+      <a href="#kontakt">Kontakt</a>
     </nav>
-    <div class="flex items-center gap-2">
-      <a href="tel:+48574070218" class="btn inline-flex items-center gap-2 text-sm px-4 py-2.5">
-        <i data-lucide="phone" class="w-4 h-4"></i><span class="hidden sm:inline">Zadzwoń: 574 070 218</span><span class="sm:hidden">Zadzwoń</span>
-      </a>
-      <button id="theme-btn" type="button" aria-label="Przełącz motyw jasny/ciemny" class="w-10 h-10 rounded-lg border border-slate-300 dark:border-white/15 hover:bg-slate-100 dark:hover:bg-white/5 flex items-center justify-center transition">
-        <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
-        <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
-      </button>
-    </div>
+    <a class="btn btn-primary" href="tel:+48574070218">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+      <span>574 070 218</span>
+    </a>
   </div>
 </header>
 
-<main>
-<!-- HERO -->
-<section class="max-w-6xl mx-auto px-4 pt-12 pb-16 md:pt-20 md:pb-24 grid md:grid-cols-2 gap-10 md:gap-14 items-center">
-  <div>
-    <span class="card inline-flex items-center gap-2 text-xs sm:text-sm mut rounded-full px-3.5 py-1.5">
-      <i data-lucide="map-pin" class="w-4 h-4 ac"></i>ul. Małkowskiego 120 • Gdynia Wiczlino
-    </span>
-    <h1 class="mt-6 font-head font-extrabold text-4xl sm:text-5xl leading-[1.08] tracking-tight">Serwis motocykli i warsztat samochodowy — Gdynia Wiczlino</h1>
-    <p class="mt-5 mut text-lg leading-relaxed max-w-lg">Kompleksowa obsługa jednośladów i samochodów osobowych. Od remontów silników i regulacji gaźników po diagnostykę komputerową, zawieszenie i serwis klimatyzacji.</p>
-    <div class="mt-8 flex flex-col sm:flex-row gap-3">
-      <a href="tel:+48574070218" class="btn inline-flex items-center justify-center gap-2 px-6 py-3.5"><i data-lucide="phone" class="w-5 h-5"></i>Umów wizytę: 574 070 218</a>
-      <a href="#uslugi" class="btn-ghost inline-flex items-center justify-center px-6 py-3.5">Zobacz usługi</a>
-    </div>
-  </div>
-
-  <div class="card p-6 sm:p-8 bg-gradient-to-br from-white to-orange-50 dark:from-[#14181F] dark:to-[#1b1410]">
-    <div class="flex items-center gap-4">
-      <img src="logo.png" alt="OkroyGarage Logo" class="h-20 w-auto object-contain">
-      <div>
-        <p class="font-head font-extrabold text-2xl leading-tight">OkroyGarage</p>
-        <p class="mut text-sm">Motocykle • Skutery • Samochody</p>
-      </div>
-    </div>
-    <div class="mt-8 grid grid-cols-3 gap-3 text-center">
-      <div class="rounded-xl bg-slate-100 dark:bg-white/5 p-4"><p class="font-head font-extrabold text-2xl ac">4.9</p><p class="mut text-xs mt-1">ocena w Google</p></div>
-      <div class="rounded-xl bg-slate-100 dark:bg-white/5 p-4"><p class="font-head font-extrabold text-2xl ac">2 w 1</p><p class="mut text-xs mt-1">moto i auta</p></div>
-      <div class="rounded-xl bg-slate-100 dark:bg-white/5 p-4"><p class="font-head font-extrabold text-2xl ac">6 dni</p><p class="mut text-xs mt-1">w tygodniu</p></div>
-    </div>
-    <ul class="mt-6 space-y-3 text-sm font-medium">
-      <li class="flex items-center gap-3"><i data-lucide="zap" class="w-5 h-5 ac"></i>Szybka realizacja</li>
-      <li class="flex items-center gap-3"><i data-lucide="wallet" class="w-5 h-5 ac"></i>Przystępne ceny</li>
-      <li class="flex items-center gap-3"><i data-lucide="calendar-check" class="w-5 h-5 ac"></i>Wizyty po wcześniejszym umówieniu</li>
-    </ul>
-  </div>
-</section>
-
-<!-- A: MOTOCYKLE -->
-<section id="uslugi" class="max-w-6xl mx-auto px-4 pb-16 md:pb-24">
-  <div class="max-w-2xl mb-10">
-    <h2 class="font-head font-bold text-3xl sm:text-4xl tracking-tight">Serwis motocykli, skuterów i motorowerów</h2>
-    <p class="mt-3 mut">Od drobnej regulacji po kompletną odbudowę silnika.</p>
-  </div>
-  <div id="moto-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-</section>
-
-<!-- B: SAMOCHODY -->
-<section id="warsztat" class="max-w-6xl mx-auto px-4 pb-16 md:pb-24">
-  <div class="max-w-2xl mb-10">
-    <h2 class="font-head font-bold text-3xl sm:text-4xl tracking-tight">Warsztat samochodowy</h2>
-    <p class="mt-3 mut">Obsługa samochodów osobowych — od diagnostyki po przygotowanie auta do badania technicznego.</p>
-  </div>
-  <div id="car-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
-
-  <div class="mt-10 card !border-orange-600/30 dark:!border-orange-500/30 p-6 sm:p-8 flex flex-col sm:flex-row gap-4 sm:items-center">
-    <span class="chip shrink-0 w-12 h-12 rounded-xl flex items-center justify-center"><i data-lucide="info" class="w-6 h-6"></i></span>
+<main id="start">
+<div class="hero">
+  <div class="wrap">
     <div>
-      <h3 class="font-head font-bold text-lg">Ważna informacja przed wizytą</h3>
-      <p class="mt-1 mut leading-relaxed">Nie wykonujemy wulkanizacji ani wymiany opon. W motocyklach skupiamy się na mechanice i nie naprawiamy instalacji elektrycznych.</p>
+      <div class="status" id="status"><i class="dot"></i><span>Pn–Sob 10:00–20:00, po umówieniu</span></div>
+      <h1>Naprawiamy samochody i motocykle w Gdyni.</h1>
+      <p>Warsztat na Wiczlinie. Diagnostyka, hamulce, zawieszenie, remonty silników i serwis jednośladów. Umów wizytę telefonicznie.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="tel:+48574070218">Zadzwoń i umów wizytę</a>
+        <a class="btn btn-ghost" href="#kontakt">Zobacz dojazd</a>
+      </div>
+      <div class="badges">
+        <div><b>4.9 / 5</b>ocena w Google</div>
+        <div><b>29</b>opinii klientów</div>
+        <div><b>2 w 1</b>auta i motocykle</div>
+      </div>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <figure class="ph"><img src="2.jpg" alt="" onerror="this.remove()"></figure>
+      <figure class="ph"><img src="8.jpg" alt="" onerror="this.remove()"></figure>
+      <figure class="ph"><img src="5.jpg" alt="" onerror="this.remove()"></figure>
+    </div>
+  </div>
+</div>
+
+<section id="motocykle">
+  <div class="wrap split">
+    <div class="gal">
+      <figure class="ph wide"><img src="2.jpg" alt="Kompletny silnik motocyklowy ze skrzynią biegów rozłożony na stole warsztatowym" loading="lazy" onerror="this.remove()"></figure>
+      <figure class="ph"><img src="1.jpg" alt="Rozebrany gaźnik motocyklowy z płaską przepustnicą" loading="lazy" onerror="this.remove()"></figure>
+      <figure class="ph"><img src="4.jpg" alt="Czterozaworowa głowica cylindra bez sprężyn zaworowych" loading="lazy" onerror="this.remove()"></figure>
+      <figure class="ph"><img src="5.jpg" alt="Nowa sportowa tarcza hamulcowa typu wave" loading="lazy" onerror="this.remove()"></figure>
+      <figure class="ph"><img src="6.jpg" alt="Nowy zestaw cylinder, tłok, pierścienie i głowica" loading="lazy" onerror="this.remove()"></figure>
+    </div>
+    <div>
+      <span class="tag">Motocykle, skutery, motorowery</span>
+      <h2>Serwis motocyklowy</h2>
+      <p class="lead">Od regulacji zaworów po pełny remont silnika. Znajdziemy usterkę i naprawimy ją tak, żeby jednoślad jeździł pewnie przez cały sezon.</p>
+      <ul class="svc-list">
+        <li><b>Remonty silników</b><span>Odbudowy, szlify cylindrów, obróbka głowic, wymiana tłoków i uszczelek.</span></li>
+        <li><b>Regulacja luzów zaworowych</b><span>Precyzyjne ustawienie rozrządu i zaworów.</span></li>
+        <li><b>Czyszczenie i regeneracja gaźników</b><span>Mycie, wymiana dysz i uszczelek, synchronizacja, regulacja mieszanki.</span></li>
+        <li><b>Łańcuchy i zębatki</b><span>Wymiana łańcucha napędowego oraz zębatek z przodu i z tyłu.</span></li>
+        <li><b>Układ hamulcowy</b><span>Klocki, tarcze, regeneracja zacisków, wymiana płynu hamulcowego.</span></li>
+        <li><b>Modyfikacje i tuning</b><span>Układy wydechowe, zestawy zwiększające pojemność (big bore), strojenie.</span></li>
+        <li><b>Diagnostyka i usuwanie usterek</b><span>Problemy mechaniczne i z układem zasilania.</span></li>
+        <li><b>Przegląd przed i po sezonie</b><span>Kompleksowy serwis, także zimowy.</span></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- OPINIE -->
-<section id="opinie" class="max-w-6xl mx-auto px-4 pb-16 md:pb-24">
-  <h2 class="font-head font-bold text-3xl sm:text-4xl tracking-tight mb-10">Opinie i relacje z warsztatu</h2>
-  <div class="grid lg:grid-cols-2 gap-6">
-    <div class="card p-6 sm:p-8 flex flex-col">
-      <div class="flex items-center gap-3">
-        <span class="w-11 h-11 rounded-full bg-white border border-slate-200 flex items-center justify-center"><i data-lucide="map-pin" class="w-5 h-5 text-orange-600"></i></span>
-        <div><p class="font-semibold">Wizytówka Google</p><p class="mut text-sm">OkroyTeam • Gdynia, Małkowskiego 120</p></div>
-      </div>
-      <div class="mt-6 flex items-end gap-3">
-        <span class="font-head font-extrabold text-6xl leading-none">4.9</span>
-        <span class="mut text-lg pb-1">/ 5 ★ w Google</span>
-      </div>
-      <div class="mt-3 flex gap-1 ac" aria-hidden="true">
-        <i data-lucide="star" class="w-6 h-6 fill-current"></i><i data-lucide="star" class="w-6 h-6 fill-current"></i><i data-lucide="star" class="w-6 h-6 fill-current"></i><i data-lucide="star" class="w-6 h-6 fill-current"></i><i data-lucide="star" class="w-6 h-6 fill-current"></i>
-      </div>
-      <p class="mt-5 mut leading-relaxed flex-1">Sprawdź prawdziwe opinie naszych klientów bezpośrednio w wizytówce Google Maps.</p>
-      <a href="https://www.google.com/maps/search/?api=1&query=OkroyTeam+Gdynia+Ma%C5%82kowskiego+120" target="_blank" rel="noopener noreferrer" class="btn mt-6 inline-flex items-center justify-center gap-2 px-6 py-3.5"><i data-lucide="external-link" class="w-5 h-5"></i>Zobacz opinie w Google Maps</a>
+<section id="samochody" class="alt">
+  <div class="wrap split rev">
+    <div class="gal">
+      <figure class="ph wide"><img src="7.jpg" alt="Zielony VW Golf IV z otwartą maską w warsztacie" loading="lazy" onerror="this.remove()"></figure>
+      <figure class="ph"><img src="8.jpg" alt="Srebrna Toyota Corolla z otwartą maską w warsztacie" loading="lazy" onerror="this.remove()"></figure>
+      <figure class="ph"><img src="9.jpg" alt="Niebieski VW Passat nad kanałem warsztatowym" loading="lazy" onerror="this.remove()"></figure>
     </div>
-
-    <div class="rounded-2xl bg-gradient-to-br from-orange-600 to-orange-500 p-6 sm:p-8 flex flex-col text-white">
-      <img src="logo.png" alt="OkroyGarage Logo" class="h-16 w-auto object-contain self-start">
-      <p class="mt-6 font-head font-bold text-xl sm:text-2xl leading-snug flex-1">Zobacz naszą pracę od środka — wrzucamy relacje z napraw na TikToka (@serwiswiczlino)</p>
-      <a href="https://www.tiktok.com/@serwiswiczlino" target="_blank" rel="noopener noreferrer" class="mt-6 self-start inline-flex items-center gap-2 bg-[#0B0D10] hover:bg-black text-white font-semibold rounded-lg px-6 py-3.5 transition"><i data-lucide="play-circle" class="w-5 h-5"></i>Otwórz TikToka</a>
+    <div>
+      <span class="tag">Samochody osobowe</span>
+      <h2>Warsztat samochodowy</h2>
+      <p class="lead">Bieżące naprawy, serwis i kontrola stanu technicznego. Jasno mówimy, co jest do zrobienia i dlaczego.</p>
+      <ul class="svc-list">
+        <li><b>Diagnostyka komputerowa</b><span>Odczyt i kasowanie błędów, analiza parametrów pracy silnika.</span></li>
+        <li><b>Bieżące naprawy mechaniczne</b><span>Usuwanie usterek eksploatacyjnych.</span></li>
+        <li><b>Oleje i płyny</b><span>Olej silnikowy, filtry (oleju, powietrza, kabinowy, paliwa), płyn chłodniczy i hamulcowy.</span></li>
+        <li><b>Układ hamulcowy</b><span>Tarcze, klocki, szczęki, przewody hamulcowe, serwis zacisków.</span></li>
+        <li><b>Zawieszenie i układ kierowniczy</b><span>Amortyzatory, sprężyny, wahacze, tuleje, sworznie, końcówki drążków.</span></li>
+        <li><b>Silniki i skrzynie biegów</b><span>Naprawy osprzętu, rozrządy, sprzęgła, uszczelnienia.</span></li>
+        <li><b>Klimatyzacja</b><span>Serwis, nabijanie, odgrzybianie, naprawa nieszczelności.</span></li>
+        <li><b>Przeglądy okresowe</b><span>Sprawdzenie stanu auta przed badaniem technicznym lub zakupem.</span></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- KONTAKT -->
-<section id="kontakt" class="max-w-6xl mx-auto px-4 pb-16 md:pb-24">
-  <h2 class="font-head font-bold text-3xl sm:text-4xl tracking-tight mb-10">Kontakt i dojazd</h2>
-  <div class="grid lg:grid-cols-2 gap-8 items-stretch">
-    <div class="space-y-4">
-      <div class="card p-5 flex gap-4"><span class="chip shrink-0 w-11 h-11 rounded-xl flex items-center justify-center"><i data-lucide="map-pin" class="w-5 h-5"></i></span><div><p class="font-semibold">Adres</p><p class="mut">ul. Małkowskiego 120, 81-578 Gdynia Wiczlino</p></div></div>
-      <div class="card p-5 flex flex-wrap items-center gap-4 justify-between">
-        <div class="flex gap-4"><span class="chip shrink-0 w-11 h-11 rounded-xl flex items-center justify-center"><i data-lucide="phone" class="w-5 h-5"></i></span><div><p class="font-semibold">Telefon</p><p class="font-head font-extrabold text-2xl">574 070 218</p></div></div>
-        <a href="tel:+48574070218" class="btn inline-flex items-center gap-2 px-5 py-3"><i data-lucide="phone-call" class="w-5 h-5"></i>Zadzwoń</a>
-      </div>
-      <a href="mailto:okroygarage@gmail.com" class="card p-5 flex gap-4 hover:border-orange-500/50 transition"><span class="chip shrink-0 w-11 h-11 rounded-xl flex items-center justify-center"><i data-lucide="mail" class="w-5 h-5"></i></span><div class="min-w-0"><p class="font-semibold">E-mail</p><p class="mut break-all">okroygarage@gmail.com</p></div></a>
-      <div class="card p-5 flex gap-4"><span class="chip shrink-0 w-11 h-11 rounded-xl flex items-center justify-center"><i data-lucide="clock" class="w-5 h-5"></i></span><div><p class="font-semibold">Godziny otwarcia</p><p class="mut">Pon–Sob: 10:00 – 20:00, wizyty po wcześniejszym umówieniu</p></div></div>
+<section id="faq">
+  <div class="wrap faq">
+    <div>
+      <h2>Zanim zadzwonisz</h2>
+      <p class="lead">Krótko o tym, jak pracujemy i czego nie robimy.</p>
     </div>
+    <div>
+      <details open>
+        <summary>Czy muszę się umówić?</summary>
+        <p>Tak. Przyjmujemy po wcześniejszym telefonicznym umówieniu, od poniedziałku do soboty w godzinach 10:00–20:00. W niedziele warsztat jest nieczynny.</p>
+      </details>
+      <details>
+        <summary>Czy naprawiacie elektrykę samochodową lub motocyklową?</summary>
+        <p>Nie. Nie zajmujemy się naprawą instalacji elektrycznych w samochodach ani w motocyklach.</p>
+      </details>
+      <details>
+        <summary>Czy wymieniacie i wyważacie opony?</summary>
+        <p>Nie. Nie prowadzimy usług wulkanizacyjnych.</p>
+      </details>
+      <details>
+        <summary>Czy obsługujecie skutery i motorowery?</summary>
+        <p>Tak. Serwisujemy motocykle, skutery i motorowery, od przeglądów po remonty silników.</p>
+      </details>
+      <details>
+        <summary>Ile kosztuje naprawa?</summary>
+        <p>Cena zależy od usterki i części. Zadzwoń lub napisz, opisz problem, a podpowiemy, jak to wygląda.</p>
+      </details>
+    </div>
+  </div>
+</section>
 
-    <div class="relative rounded-2xl overflow-hidden shadow-lg border border-slate-200 dark:border-white/10 h-full min-h-[360px]">
-      <iframe title="Mapa dojazdu do OkroyGarage" src="https://www.google.com/maps?q=Kazimierza+Ma%C5%82kowskiego+120,+Gdynia&output=embed" class="absolute inset-0 w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-      <a href="https://www.google.com/maps/dir/?api=1&destination=Kazimierza+Ma%C5%82kowskiego+120,+Gdynia" target="_blank" rel="noopener noreferrer" class="btn absolute top-3 right-3 inline-flex items-center gap-2 text-sm px-4 py-2.5 shadow-lg"><i data-lucide="navigation" class="w-4 h-4"></i>Wyznacz trasę w Google Maps</a>
+<section id="opinie" class="alt">
+  <div class="wrap">
+    <h2>Co mówią klienci</h2>
+    <div class="score">
+      <div class="num">4.9</div>
+      <div>
+        <div class="stars" aria-label="5 gwiazdek">★★★★★</div>
+        <div style="color:var(--muted)">średnia z 29 opinii w Google</div>
+      </div>
+    </div>
+    <div class="revs">
+      <a class="rev" href="https://maps.app.goo.gl/A9PK2AfR9sMejDDj8" target="_blank" rel="noopener"><span class="stars">★★★★★</span><span>Opinia klienta w Google</span><span>Przeczytaj opinię</span></a>
+      <a class="rev" href="https://maps.app.goo.gl/nqhZKb5SgYcivZsh9" target="_blank" rel="noopener"><span class="stars">★★★★★</span><span>Opinia klienta w Google</span><span>Przeczytaj opinię</span></a>
+      <a class="rev" href="https://maps.app.goo.gl/FSHsjbp86K6WgAR98" target="_blank" rel="noopener"><span class="stars">★★★★★</span><span>Opinia klienta w Google</span><span>Przeczytaj opinię</span></a>
+      <a class="rev" href="https://maps.app.goo.gl/6DQ8eVUMn72C88KX8" target="_blank" rel="noopener"><span class="stars">★★★★★</span><span>Opinia klienta w Google</span><span>Przeczytaj opinię</span></a>
+      <a class="rev" href="https://maps.app.goo.gl/yEqbfJgfxvjrjeG78" target="_blank" rel="noopener"><span class="stars">★★★★★</span><span>Opinia klienta w Google</span><span>Przeczytaj opinię</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" class="contact">
+  <div class="wrap">
+    <h2>Umów wizytę</h2>
+    <p class="lead">Najszybciej telefonicznie. Opisz auto lub motocykl i usterkę, a ustalimy termin.</p>
+    <div class="cgrid">
+      <div>
+        <ul class="rows">
+          <li><span>Telefon</span><a href="tel:+48574070218">574 070 218</a></li>
+          <li><span>E-mail</span><a href="mailto:okroygarage@gmail.com">okroygarage@gmail.com</a></li>
+          <li><span>Adres</span><b>ul. Kazimierza Małkowskiego 120<br>81-578 Gdynia (Wiczlino)</b></li>
+        </ul>
+        <div class="hours">
+          <h3>Godziny otwarcia</h3>
+          <ul class="rows">
+            <li><span>Poniedziałek – sobota</span><b>10:00 – 20:00</b></li>
+            <li><span>Niedziela</span><b>nieczynne</b></li>
+          </ul>
+          <p class="note">Wizyty po wcześniejszym umówieniu telefonicznym.</p>
+        </div>
+        <div class="cta">
+          <a class="btn btn-primary" href="tel:+48574070218">Zadzwoń teraz</a>
+          <a class="btn btn-ghost" href="mailto:okroygarage@gmail.com">Napisz e-mail</a>
+        </div>
+        <div class="soc">
+          <a class="btn btn-ghost" href="https://www.facebook.com/people/Serwis-Wiczlino/61573841859885/" target="_blank" rel="noopener">Facebook</a>
+          <a class="btn btn-ghost" href="https://www.tiktok.com/@serwiswiczlino" target="_blank" rel="noopener">TikTok</a>
+        </div>
+      </div>
+
+      <div class="mapcard">
+        <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Schematyczna mapa: warsztat OkroyTeam przy ul. Małkowskiego w Gdyni Wiczlinie">
+          <rect width="600" height="420" fill="#201e1b"/>
+          <g fill="#2a2724"><rect x="30" y="30" width="150" height="100" rx="6"/><rect x="210" y="40" width="120" height="90" rx="6"/><rect x="380" y="20" width="190" height="110" rx="6"/><rect x="30" y="250" width="170" height="130" rx="6"/><rect x="420" y="260" width="150" height="120" rx="6"/><rect x="250" y="290" width="130" height="90" rx="6"/></g>
+          <g fill="none" stroke="#3a3632" stroke-linecap="round">
+            <path d="M0 160 H600" stroke-width="14"/><path d="M195 0 V420" stroke-width="10"/><path d="M360 0 V420" stroke-width="10"/><path d="M0 230 L600 215" stroke-width="6"/><path d="M250 160 L520 420" stroke-width="6"/>
+          </g>
+          <path d="M0 160 H600" stroke="#F26A1B" stroke-opacity=".55" stroke-width="2" stroke-dasharray="10 12" fill="none"/>
+          <text x="40" y="150" fill="#8f8b83" font-family="Arial,sans-serif" font-size="13">ul. Kazimierza Małkowskiego</text>
+          <circle cx="300" cy="160" r="46" fill="#F26A1B" fill-opacity=".15"/>
+          <circle cx="300" cy="160" r="26" fill="#F26A1B" fill-opacity=".25"/>
+          <path d="M300 196 C300 196 272 164 272 146 a28 28 0 0 1 56 0 C328 164 300 196 300 196Z" fill="#F26A1B"/>
+          <circle cx="300" cy="146" r="10" fill="#fff"/>
+          <text x="300" y="215" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="17" font-weight="700">OkroyTeam</text>
+        </svg>
+        <div class="info">
+          <p><b>Gdynia, Wiczlino</b>Małkowskiego 120 · kod Plus FCJ8+XC</p>
+          <a class="btn btn-primary" href="https://maps.app.goo.gl/tBhyKgQsdwpZHx7X9" target="_blank" rel="noopener">Wyznacz trasę</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 </main>
 
-<footer class="border-t border-slate-200 dark:border-white/5 py-8 text-center text-sm mut px-4">
-  © 2026 OkroyGarage • ul. Małkowskiego 120, Gdynia Wiczlino
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> OkroyTeam. Warsztat samochodowy i serwis motocyklowy, Gdynia.</span>
+    <span>okroygarage@gmail.com · 574 070 218</span>
+  </div>
 </footer>
 
-<a href="tel:+48574070218" class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-orange-600 dark:bg-orange-500 text-white font-semibold text-center pt-4 flex items-center justify-center gap-2 shadow-[0_-8px_24px_rgba(0,0,0,.35)]" style="padding-bottom:calc(1rem + env(safe-area-inset-bottom,0px))">
-  <i data-lucide="phone" class="w-5 h-5"></i>Zadzwoń teraz: 574 070 218
-</a>
-
 <script>
-var moto=[
- ['1.jpg','Gaźniki','droplets','Czyszczenie, precyzyjna regulacja, synchronizacja i pełna regeneracja.'],
- ['4.jpg','Zawory','gauge','Kontrola oraz regulacja luzów zaworowych.'],
- ['2.jpg','Remonty silników','cog','Kompleksowe naprawy, weryfikacja zużycia i odbudowy jednostek napędowych.'],
- ['3.jpg','Napęd','link','Wymiana łańcucha napędowego, zębatek oraz prawidłowy naciąg.'],
- ['5.jpg','Układy hamulcowe','disc-3','Regeneracja zacisków, wymiana klocków, tarcz oraz zmiana płynu hamulcowego.'],
- ['6.jpg','Szlify i obróbka głowic','wrench','Planowanie, czyszczenie i profesjonalne szlifowanie głowic.']
-];
-var cars=[
- ['Diagnostyka komputerowa','scan-search','Odczyt i kasowanie błędów, analiza parametrów.'],
- ['Naprawy mechaniczne','wrench','Bieżąca mechanika pojazdowa.'],
- ['Wymiana olejów i płynów','droplet','Olej silnikowy, filtry, płyny eksploatacyjne.'],
- ['Układ hamulcowy','disc-3','Klocki, tarcze, zaciski, przewody.'],
- ['Zawieszenie','car','Wahacze, amortyzatory, końcówki drążków, geometria.'],
- ['Silniki i skrzynie biegów','cog','Naprawy główne i osprzęt.'],
- ['Klimatyzacja','snowflake','Serwis, napełnianie i naprawa układów klimatyzacji.'],
- ['Przeglądy okresowe','clipboard-check','Przygotowanie auta do badania technicznego i sezonu.']
-];
-document.getElementById('moto-grid').innerHTML=moto.map(function(m){return '<article class="card overflow-hidden">'+
- '<div class="relative h-52"><img src="'+m[0]+'" alt="'+m[1]+' – serwis motocykli" loading="lazy" class="w-full h-full object-cover">'+
- '<div class="absolute inset-0 bg-gradient-to-t from-white dark:from-[#14181F] via-transparent to-black/20"></div>'+
- '<span class="absolute top-4 left-4 w-10 h-10 rounded-lg bg-orange-600 dark:bg-orange-500 flex items-center justify-center"><i data-lucide="'+m[2]+'" class="w-5 h-5 text-white"></i></span></div>'+
- '<div class="p-6 -mt-2"><h3 class="font-head font-bold text-xl">'+m[1]+'</h3><p class="mt-2 mut text-sm leading-relaxed">'+m[3]+'</p></div></article>';}).join('');
-document.getElementById('car-grid').innerHTML=cars.map(function(c){return '<article class="card p-6">'+
- '<span class="chip w-11 h-11 rounded-xl flex items-center justify-center"><i data-lucide="'+c[1]+'" class="w-5 h-5"></i></span>'+
- '<h3 class="mt-4 font-head font-bold text-lg leading-snug">'+c[0]+'</h3><p class="mt-1.5 mut text-sm leading-relaxed">'+c[2]+'</p></article>';}).join('');
-
-lucide.createIcons();
-
-document.getElementById('theme-btn').addEventListener('click',function(){
-  var dark=document.documentElement.classList.toggle('dark');
-  try{localStorage.setItem('theme',dark?'dark':'light')}catch(e){}
-});
+(function(){
+  try{
+    document.getElementById('yr').textContent=new Date().getFullYear();
+    var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Warsaw',weekday:'short',hour:'numeric',hour12:false}).formatToParts(new Date());
+    var d=p.find(function(x){return x.type==='weekday'}).value, h=parseInt(p.find(function(x){return x.type==='hour'}).value,10)%24;
+    var open=d!=='Sun'&&h>=10&&h<20, el=document.getElementById('status');
+    el.classList.toggle('open',open);
+    el.querySelector('span').textContent=open?'Teraz otwarte (po umówieniu), do 20:00':'Teraz zamknięte. Pn–Sob 10:00–20:00, po umówieniu';
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
