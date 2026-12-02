@@ -66,7 +66,11 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-padding-top: 84px; }
+/* Offset dla przyklejonego nagłówka (zamiast scroll-padding, żeby się nie sumowały) */
+html { scroll-padding-top: 0; }
+section[id], article[id] { scroll-margin-top: 96px; }
+/* Pierwsza sekcja ma własny górny padding, więc odejmujemy go od offsetu */
+#uslugi { scroll-margin-top: calc(96px - clamp(56px, 9vw, 96px)); }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
